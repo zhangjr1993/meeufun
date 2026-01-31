@@ -1,0 +1,33 @@
+name: Upload iOS App to App Store
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  upload:
+    runs-on: macos-latest
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v3
+
+    # 合并文件片段
+    - name: Merge IPA parts
+      run: |
+        cat ios/superstar.ipa.part* > ios/superstar.ipa
+
+    # 上传到 App Store
+    - name: Upload to App Store using altool
+      env:
+        IPA_PATH: "ios/superstar.ipa"
+        APPLE_ID: "ninhtuananh1113@icloud.com"
+        APP_SPECIFIC_PASSWORD: "oguq-espf-wmfk-bghv"
+      run: |
+        xcrun altool --upload-app -f "$IPA_PATH" \
+          -t ios \
+          -u "$APPLE_ID" \
+          -p "$APP_SPECIFIC_PASSWORD" \
+          --verbose
+
