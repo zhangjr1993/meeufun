@@ -14,9 +14,9 @@ jobs:
       uses: actions/checkout@v3
 
     # 合并文件片段
-    - name: Merge IPA parts
-      run: |
-        cat ios/superstar.ipa.part* > ios/superstar.ipa
+#    - name: Merge IPA parts
+#      run: |
+#        cat ios/superstar.ipa.part* > ios/superstar.ipa
 
     # 上传到 App Store
     - name: Upload to App Store using altool
